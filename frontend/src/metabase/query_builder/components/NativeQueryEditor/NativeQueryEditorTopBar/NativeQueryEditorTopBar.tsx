@@ -53,6 +53,7 @@ interface NativeQueryEditorTopBarProps extends PropsWithChildren {
   focus: () => void;
   setDatasetQuery: (query: NativeQuery) => Promise<Question>;
   databaseIsDisabled?: (database: Database) => boolean;
+  onApplyQueryText?: (sql: string) => void;
 }
 
 const NativeQueryEditorTopBar = (props: NativeQueryEditorTopBarProps) => {
@@ -86,6 +87,7 @@ const NativeQueryEditorTopBar = (props: NativeQueryEditorTopBarProps) => {
     hasParametersList = true,
     setDatasetQuery,
     databaseIsDisabled,
+    onApplyQueryText,
   } = props;
 
   const dispatch = useDispatch();
@@ -163,6 +165,8 @@ const NativeQueryEditorTopBar = (props: NativeQueryEditorTopBarProps) => {
             toggleDataReference={toggleDataReference}
             toggleSnippetSidebar={toggleSnippetSidebar}
             onOpenModal={onOpenModal}
+            onApplyQueryText={onApplyQueryText}
+            query={query}
           />
         )}
         {query.hasWritePermission() &&

@@ -8,16 +8,19 @@ import { SnippetSidebarButton } from "metabase/query_builder/components/view/Sni
 import type { QueryModalType } from "metabase/query_builder/constants";
 import { Button, Flex, Icon, Tooltip } from "metabase/ui";
 import type Question from "metabase-lib/v1/Question";
+import type NativeQuery from "metabase-lib/v1/queries/NativeQuery";
 import type { Collection, NativeQuerySnippet } from "metabase-types/api";
 
 import type { SidebarFeatures } from "../types";
 
+import { NativeQueryAiButton } from "../NativeQueryAiButton/NativeQueryAiButton";
 import S from "./NativeQueryEditorActionButtons.module.css";
 
 const ICON_SIZE = 18;
 
 interface NativeQueryEditorActionButtonsProps {
   question: Question;
+  query: NativeQuery;
   features: SidebarFeatures;
   snippets?: NativeQuerySnippet[];
   snippetCollections?: Collection[];
@@ -33,6 +36,7 @@ interface NativeQueryEditorActionButtonsProps {
   toggleSnippetSidebar?: () => void;
   onOpenModal?: (modalType: QueryModalType) => void;
   onFormatQuery?: () => void;
+  onApplyQueryText?: (sql: string) => void;
 }
 
 export const NativeQueryEditorActionButtons = (
@@ -45,6 +49,8 @@ export const NativeQueryEditorActionButtons = (
     features,
     toggleDataReference,
     onFormatQuery,
+    query,
+    onApplyQueryText,
   } = props;
 
   // hide the snippet sidebar if there aren't any visible snippets/collections
@@ -94,6 +100,14 @@ export const NativeQueryEditorActionButtons = (
             onClick={onFormatQuery}
           />
         </Tooltip>
+      )}
+      {features.aiGeneration !== false && onApplyQueryText && (
+        <NativeQueryAiButton
+          question={question}
+          query={query}
+          onApplySql={onApplyQueryText}
+          className={S.button}
+        />
       )}
       {showAiGeneration && <PLUGIN_METABOT.MetabotToggleButton />}
     </Flex>

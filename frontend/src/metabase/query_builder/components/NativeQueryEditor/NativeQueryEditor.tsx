@@ -311,6 +311,7 @@ class NativeQueryEditor extends Component<Props, NativeQueryEditorState> {
             onFormatQuery={canFormatQuery ? this.handleFormatQuery : undefined}
             databaseIsDisabled={this.props.databaseIsDisabled}
             readOnly={readOnly}
+            onApplyQueryText={this.onChange}
           >
             {this.props.topBarInnerContent}
           </NativeQueryEditorTopBar>
